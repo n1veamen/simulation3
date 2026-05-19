@@ -1,0 +1,96 @@
+@startuml simulation3try
+
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+package "org.example.core" {
+
+    class Point {
+        - x : int
+        - y : int
+        + Point(x : int, y : int)
+        + getX() : int
+        + getY() : int
+        + equals(o : Object) : boolean
+        + hashCode() : int
+    }
+
+    class Simulation {
+        + {static} main(args : String[]) : void
+    }
+
+    class PathFinder {
+    }
+}
+
+package "org.example.entity" {
+
+    class Entity {
+        # position : Point
+        + setPosition(position : Point) : void
+    }
+}
+
+package "org.example.entity.creature" {
+
+    abstract class Creature {
+        - speed : int
+        - hp : int
+        + getSpeed() : int
+        + getHp() : int
+        + setSpeed(speed : int) : void
+        + setHp(hp : int) : void
+        + makeMove(position : Point) : void
+        + eat(hp : int) : void
+    }
+
+    class Herbivore {
+        + Herbivore(speed : int, hp : int)
+    }
+
+    class Predator {
+        - damage : int
+        + Predator(hp : int, speed : int, damage : int)
+        + setDamage(damage : int) : void
+    }
+}
+
+package "org.example.entity.terrain" {
+
+    class Grass {
+    }
+
+    class Rock {
+    }
+
+    class Tree {
+    }
+}
+
+package "org.example.view" {
+
+    class GameMap {
+        - mapWidth : int
+        - mapHeight : int
+        - world : List<Entity>
+        + getMapWidth() : int
+        + getMapHeight() : int
+        + getWorld() : List<Entity>
+    }
+}
+
+' ─── Наследование ───────────────────────────────────────────────
+Entity      <|-- Creature
+Entity      <|-- Grass
+Entity      <|-- Rock
+Entity      <|-- Tree
+Creature    <|-- Herbivore
+Creature    <|-- Predator
+
+' ─── Ассоциации ─────────────────────────────────────────────────
+Entity      "1" *-- "1" Point         : position
+GameMap     "1" o-- "0..*" Entity     : world
+
+@enduml
